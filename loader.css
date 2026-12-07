@@ -1,0 +1,378 @@
+/* ─── Home-page loading screen ─────────────────────────────────────
+ * Markup: #site-loader at the top of index.html's <body>.
+ * Behaviour: js/loader.js. The inline <head> script in index.html adds
+ * html.ww-loading, which is what makes the loader visible.
+ * ─────────────────────────────────────────────────────────────── */
+
+/* Lock scrolling while the loader is up */
+html.ww-loading,
+html.ww-loading body {
+    overflow: hidden;
+}
+
+/* Hold the hero's entrance animations until the loader lifts */
+html.ww-loading #hero,
+html.ww-loading #hero * {
+    animation-play-state: paused !important;
+}
+
+#site-loader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* CAD-style grid with a soft vignette */
+    background-color: #2d2d2d;
+    background-image:
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.45) 100%),
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: center, center, center, center, center;
+}
+
+html.ww-loading #site-loader,
+#site-loader.sl-exit {
+    display: flex;
+}
+
+/* Exit: same wipe as the page-transition curtain, following the tractor out */
+#site-loader.sl-exit {
+    pointer-events: none;
+    animation: sl-wipe 0.8s cubic-bezier(0.86, 0, 0.07, 1) forwards;
+}
+
+@keyframes sl-wipe {
+    from { transform: translateX(0); }
+    to   { transform: translateX(100%); }
+}
+
+.sl-inner {
+    width: min(620px, 86vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+}
+
+.sl-logo {
+    font-size: clamp(1.7rem, 4.2vw, 2.4rem);
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.sl-logo .highlight-w {
+    transition: text-shadow 0.4s ease;
+}
+
+.sl-done .sl-logo .highlight-w {
+    text-shadow: 0 0 14px rgba(255, 140, 0, 0.85);
+}
+
+/* ── Field: soil strip doubles as the progress bar ── */
+.sl-field {
+    position: relative;
+    width: 100%;
+    height: 168px;
+}
+
+.sl-ground,
+.sl-tilled {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 22px;
+    border-radius: 4px;
+}
+
+.sl-ground {
+    right: 0;
+    background-color: #393939;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.5px);
+    background-size: 9px 7px;
+    box-shadow: inset 0 2px 0 #4d4d4d;
+}
+
+.sl-tilled {
+    width: 0;
+    border-radius: 4px 0 0 4px;
+    background: repeating-linear-gradient(115deg, #5d3f2a 0 6px, #4b3122 6px 10px);
+    box-shadow: inset 0 2px 0 #74513a, inset 0 -7px 9px rgba(0, 0, 0, 0.3);
+}
+
+.sl-crops {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    z-index: 1;
+}
+
+.sl-crop {
+    position: absolute;
+    bottom: -1px;
+    width: 16px;
+    height: 20px;
+    margin-left: -8px;
+    transform: scale(0);
+    transform-origin: 50% 100%;
+}
+
+.sl-crop:nth-child(3n)   { height: 16px; }
+.sl-crop:nth-child(4n+1) { height: 23px; }
+
+.sl-crop svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.sl-crop.grown {
+    animation:
+        sl-sprout 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        sl-sway 2.4s ease-in-out 0.55s infinite alternate;
+}
+
+/* Re-laid-out after a resize: show without popping again */
+.sl-crop.grown.instant {
+    animation: sl-sway 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes sl-sprout {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
+}
+
+@keyframes sl-sway {
+    from { transform: rotate(-4deg); }
+    to   { transform: rotate(4deg); }
+}
+
+/* ── Tractor + planter rig ── */
+.sl-tractor {
+    position: absolute;
+    left: 0;
+    bottom: 17px;               /* wheels sit 4 svg units (~5px) above the svg bottom */
+    width: 180px;
+    height: 115px;
+    z-index: 2;
+    will-change: transform;
+}
+
+.sl-tractor svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.sl-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.sl-chassis {
+    animation: sl-rumble 0.28s ease-in-out infinite alternate;
+}
+
+@keyframes sl-rumble {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-1px); }
+}
+
+.sl-puff {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sl-puff 1.5s ease-out infinite;
+}
+
+.sl-puff:nth-of-type(2) { animation-delay: 0.5s; }
+.sl-puff:nth-of-type(3) { animation-delay: 1s; }
+
+@keyframes sl-puff {
+    0%   { opacity: 0.55; transform: translate(0, 0) scale(0.6); }
+    100% { opacity: 0;    transform: translate(-16px, -22px) scale(2.4); }
+}
+
+.sl-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sl-ping 1.8s ease-out infinite;
+}
+
+.sl-ping.late { animation-delay: 0.9s; }
+
+@keyframes sl-ping {
+    0%   { opacity: 0.9; transform: scale(0.4); }
+    100% { opacity: 0;   transform: scale(3); }
+}
+
+.sl-led {
+    animation: sl-blink 1s steps(1) infinite;
+}
+
+/* Pose-estimation keypoints */
+.sl-kp {
+    animation: sl-kp-pulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes sl-kp-pulse {
+    from { opacity: 0.35; }
+    to   { opacity: 0.9; }
+}
+
+/* Object-detection box that rides along with the tractor */
+.sl-bbox {
+    --c: #ff8c00;
+    position: absolute;
+    left: 24%;
+    right: -3%;
+    top: -5%;
+    bottom: -3%;
+    border: 1px dashed rgba(255, 140, 0, 0.35);
+    pointer-events: none;
+    background:
+        linear-gradient(var(--c), var(--c)) left top / 12px 2px,
+        linear-gradient(var(--c), var(--c)) left top / 2px 12px,
+        linear-gradient(var(--c), var(--c)) right top / 12px 2px,
+        linear-gradient(var(--c), var(--c)) right top / 2px 12px,
+        linear-gradient(var(--c), var(--c)) left bottom / 12px 2px,
+        linear-gradient(var(--c), var(--c)) left bottom / 2px 12px,
+        linear-gradient(var(--c), var(--c)) right bottom / 12px 2px,
+        linear-gradient(var(--c), var(--c)) right bottom / 2px 12px;
+    background-repeat: no-repeat;
+}
+
+.sl-bbox-label {
+    position: absolute;
+    left: -1px;
+    bottom: 100%;
+    padding: 4px 5px 3px;
+    background: #ff8c00;
+    color: #1e1e1e;
+    font: 8px/1 'Press Start 2P', monospace;
+    white-space: nowrap;
+}
+
+/* ── Status readout ── */
+.sl-hud {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.sl-hud-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.sl-status {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #e8e8e8;
+    white-space: nowrap;
+}
+
+.sl-prompt {
+    color: #ff8c00;
+    margin-right: 0.6em;
+}
+
+.sl-cursor {
+    display: inline-block;
+    width: 0.7em;
+    height: 1em;
+    margin-left: 0.35em;
+    vertical-align: -2px;
+    background: #ff8c00;
+    animation: sl-blink 1s steps(1) infinite;
+}
+
+.sl-pct {
+    font-size: 18px;
+    color: #ff8c00;
+}
+
+.sl-count {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #8a8a8a;
+}
+
+@keyframes sl-blink {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.2; }
+}
+
+.sl-skip {
+    position: absolute;
+    right: 24px;
+    bottom: 22px;
+    padding: 9px 11px 8px;
+    background: none;
+    border: 1px solid #555;
+    border-radius: 3px;
+    color: #a8a8a8;
+    font: 9px/1 'Press Start 2P', monospace;
+    letter-spacing: 1px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sl-skip.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sl-skip:hover,
+.sl-skip:focus-visible {
+    color: #fff;
+    border-color: #ff8c00;
+    outline: none;
+}
+
+@media (max-width: 600px) {
+    .sl-inner { gap: 22px; }
+    .sl-field { height: 124px; }
+    .sl-tractor {
+        width: 112px;
+        height: 72px;
+        bottom: 19px;
+    }
+    .sl-status { font-size: 9px; }
+    .sl-pct    { font-size: 14px; }
+    .sl-skip   { right: 16px; bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #site-loader * {
+        animation: none !important;
+    }
+    #site-loader .sl-crop.grown {
+        transform: none;
+    }
+    .sl-puff,
+    .sl-ping {
+        display: none;
+    }
+    #site-loader.sl-exit {
+        animation: sl-fade 0.4s ease forwards;
+    }
+    @keyframes sl-fade {
+        to { opacity: 0; }
+    }
+}

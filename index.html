@@ -6,6 +6,20 @@
     <meta name="description" content="James Williams - Portfolio Website">
     <title>James Williams | Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="loader.css">
+    <script>
+        /* Loading screen (js/loader.js): shown once per tab session. If loader.js
+           never reveals the page, unhide it after 20 s regardless. */
+        (function () {
+            try { if (sessionStorage.getItem('wwLoaderShown')) return; } catch (e) {}
+            var root = document.documentElement;
+            root.classList.add('ww-loading');
+            window.__wwLoaderFallback = setTimeout(function () {
+                root.classList.remove('ww-loading');
+            }, 20000);
+        })();
+    </script>
+    <script src="js/loader.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -21,6 +35,105 @@
     <link rel="preload" as="image" href="Images/michstate-logo-sticker.png">
 </head>
 <body>
+    <div id="site-loader" role="status" aria-label="Loading portfolio">
+        <div class="sl-inner" aria-hidden="true">
+            <div class="sl-logo"><span class="highlight-w">W</span>e<span class="highlight-w">W</span>ant<span class="highlight-w">W</span>illiams</div>
+
+            <div class="sl-field">
+                <div class="sl-ground"></div>
+                <div class="sl-tilled"></div>
+                <div class="sl-crops"></div>
+                <div class="sl-tractor">
+                    <svg viewBox="0 0 150 96">
+                        <defs>
+                            <linearGradient id="sl-beam" x1="0" x2="1" y1="0" y2="0">
+                                <stop offset="0" stop-color="#fff3c4" stop-opacity="0.35"/>
+                                <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Planter -->
+                        <line x1="33" y1="65" x2="50" y2="70" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="8" y="48" width="22" height="14" rx="2" fill="#8a8a8a"/>
+                        <rect x="6" y="44" width="26" height="4" rx="1.5" fill="#ff8c00"/>
+                        <rect x="4" y="62" width="30" height="6" rx="2" fill="#5a5a5a"/>
+                        <line x1="12" y1="68" x2="12" y2="80" stroke="#5a5a5a" stroke-width="2.5"/>
+                        <line x1="27" y1="68" x2="27" y2="80" stroke="#5a5a5a" stroke-width="2.5"/>
+                        <circle class="sl-wheel sl-disc" cx="12" cy="85" r="7" fill="#1a1a1a" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+                        <circle class="sl-wheel sl-disc" cx="27" cy="85" r="7" fill="#1a1a1a" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+
+                        <!-- Body, cab, exhaust, GPS -->
+                        <g class="sl-chassis">
+                            <polygon points="142,53 198,43 198,67" fill="url(#sl-beam)"/>
+                            <rect x="46" y="54" width="44" height="14" fill="#3a3a3a"/>
+                            <rect x="84" y="66" width="50" height="6" fill="#3a3a3a"/>
+                            <path d="M84 50H136Q144 50 144 58V68H84Z" fill="#ff8c00"/>
+                            <rect x="84" y="57" width="60" height="2" fill="#d97700"/>
+                            <rect x="140" y="55" width="4" height="11" rx="1" fill="#2d2d2d"/>
+                            <rect x="136" y="51.5" width="6" height="3" rx="1" fill="#fff3c4"/>
+                            <rect x="117" y="30" width="4" height="20" fill="#bdbdbd"/>
+                            <rect x="116" y="28" width="6" height="3" rx="1" fill="#8a8a8a"/>
+                            <circle class="sl-puff" cx="119" cy="25" r="3" fill="#9a9a9a"/>
+                            <circle class="sl-puff" cx="119" cy="25" r="3" fill="#9a9a9a"/>
+                            <circle class="sl-puff" cx="119" cy="25" r="3" fill="#9a9a9a"/>
+                            <path d="M46 56V18H80L86 46V56Z" fill="rgba(170,215,255,0.16)" stroke="#ececec" stroke-width="3" stroke-linejoin="round"/>
+                            <line x1="64" y1="18" x2="64" y2="56" stroke="#ececec" stroke-width="2"/>
+                            <line x1="72" y1="46" x2="77" y2="38" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round"/>
+                            <rect x="41" y="12" width="48" height="7" rx="2.5" fill="#ff8c00"/>
+                            <rect x="63" y="7" width="2" height="5" fill="#bdbdbd"/>
+                            <path d="M57 7A7 5 0 0 1 71 7Z" fill="#f5f5f5"/>
+                            <circle class="sl-led" cx="64" cy="3.8" r="1.3" fill="#ff8c00"/>
+                            <circle class="sl-ping" cx="64" cy="4" r="5" fill="none" stroke="#ff8c00" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                            <circle class="sl-ping late" cx="64" cy="4" r="5" fill="none" stroke="#ff8c00" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </g>
+
+                        <!-- Wheels (rotated by js/loader.js as the rig moves) -->
+                        <g class="sl-wheel sl-wheel-front">
+                            <circle cx="128" cy="80" r="12" fill="#141414"/>
+                            <circle cx="128" cy="80" r="10" fill="none" stroke="#3c3c3c" stroke-width="3.5" stroke-dasharray="3.5 2.78"/>
+                            <circle cx="128" cy="80" r="5.5" fill="#ff8c00"/>
+                            <rect x="127" y="75.5" width="2" height="9" fill="#c96f00"/>
+                            <circle cx="128" cy="80" r="2" fill="#2d2d2d"/>
+                        </g>
+                        <g class="sl-wheel sl-wheel-rear">
+                            <circle cx="64" cy="70" r="22" fill="#141414"/>
+                            <circle cx="64" cy="70" r="19.5" fill="none" stroke="#3c3c3c" stroke-width="5" stroke-dasharray="5 3.17"/>
+                            <circle cx="64" cy="70" r="11" fill="#ff8c00"/>
+                            <circle cx="64" cy="70" r="7" fill="none" stroke="#c96f00" stroke-width="2" stroke-dasharray="3 2.5"/>
+                            <rect x="63" y="60" width="2" height="20" fill="#c96f00"/>
+                            <circle cx="64" cy="70" r="3.5" fill="#2d2d2d"/>
+                        </g>
+                        <g class="sl-chassis">
+                            <path d="M38 72A26 26 0 0 1 90 72" fill="none" stroke="#ff8c00" stroke-width="5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Pose-estimation keypoints -->
+                        <g class="sl-kp" fill="#fff" stroke="#ff8c00" stroke-width="1">
+                            <polyline points="64,4 80,18 119,28 128,80 64,70 33,65" fill="none" stroke-dasharray="2 2"/>
+                            <line x1="80" y1="18" x2="64" y2="70" stroke-dasharray="2 2"/>
+                            <circle cx="64" cy="4" r="2"/>
+                            <circle cx="80" cy="18" r="2"/>
+                            <circle cx="119" cy="28" r="2"/>
+                            <circle cx="128" cy="80" r="2"/>
+                            <circle cx="64" cy="70" r="2"/>
+                            <circle cx="33" cy="65" r="2"/>
+                        </g>
+                    </svg>
+                    <div class="sl-bbox"><span class="sl-bbox-label">TRACTOR <span class="sl-conf">0.97</span></span></div>
+                </div>
+            </div>
+
+            <div class="sl-hud">
+                <div class="sl-hud-row">
+                    <div class="sl-status"><span class="sl-prompt">&gt;</span><span class="sl-msg">WARMING UP ENGINE</span><span class="sl-cursor"></span></div>
+                    <div class="sl-pct">0%</div>
+                </div>
+                <div class="sl-count">0 / 0 FILES LOADED</div>
+            </div>
+        </div>
+        <button class="sl-skip" type="button">SKIP &rsaquo;</button>
+    </div>
+
     <header>
         <nav>
             <a href="#hero" class="logo-link">
